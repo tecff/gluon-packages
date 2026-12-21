@@ -6,6 +6,14 @@
 SCRIPTNAME="general-workaround"
 DEBUG=false
 
+# don't run this script if another instance is still running
+exec 200<$0
+flock -n 200
+if [ "$?" != "0" ]; then
+	logger -s -t "$SCRIPTNAME" -p 5 "failed to acquire lock, another instance of this script might still be running, aborting."
+	exit
+fi
+
 # don't do anything while an autoupdater process is running
 checkupdater() {
 	pgrep autoupdater >/dev/null
