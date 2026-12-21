@@ -47,7 +47,7 @@ fi
 # Client ON/OFF
 if [ "$ACTION" = "pressed" ]; then
 	DISABLED=$(uci -q get wireless.client_radio0.disabled)
-	if [ "$DISABLED" = "0" ]; then
+	if [ "$DISABLED" != "1" ]; then
 		uci set wireless.client_radio0.disabled=1
 	else
 		uci set wireless.client_radio0.disabled=0
